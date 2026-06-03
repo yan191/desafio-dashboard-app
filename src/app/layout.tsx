@@ -2,7 +2,6 @@ import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
 import clsx from "clsx";
 
-import { Providers } from "./providers";
 import { AuthStoreHydration } from "@/features/auth/components/auth-store-hydration";
 
 import { siteConfig } from "@/config/site";
@@ -17,13 +16,6 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
   },
-};
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
-  ],
 };
 
 export default function RootLayout({
@@ -41,11 +33,9 @@ export default function RootLayout({
         )}
       >
         <AuthStoreHydration />
-        <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
-          <main className="flex flex-col min-h-full">
-            {children}
-          </main>
-        </Providers>
+        <main className="flex flex-col min-h-full">
+          {children}
+        </main>
       </body>
     </html>
   );
