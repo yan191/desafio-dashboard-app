@@ -151,10 +151,42 @@ You can use one of them `npm`, `yarn`, `pnpm`, `bun`, Example using `npm`:
 npm install
 ```
 
+### Generate DB.json
+```bash
+npm run generate:db
+```
+
+### Run the json server
+
+```bash
+npm run start:db
+```
+
 ### Run the development server
 
 ```bash
 npm run dev
+```
+
+### Mocked user
+
+```json
+[
+  {
+    "id": "usr_demo_1",
+    "email": "demo@example.com",
+    "name": "Usuário demonstração",
+    "role": "user",
+    "password": "demo1234"
+  },
+  {
+    "id": "usr_admin_1",
+    "email": "admin@example.com",
+    "name": "Administrador",
+    "role": "admin",
+    "password": "admin1234"
+  }
+]
 ```
 
 ## Technologies Used
