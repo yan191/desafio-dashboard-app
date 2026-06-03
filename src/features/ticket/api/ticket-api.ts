@@ -27,6 +27,11 @@ type UpdateTicketStatusParams = {
   status: TicketStatus;
 };
 
+type AddTicketCommentParams = {
+  ticket: Ticket;
+  text: string;
+};
+
 const API_URL = 'http://localhost:3001';
 const TICKETS_ENDPOINT = `${API_URL}/tickets`;
 
@@ -115,4 +120,63 @@ export async function updateTicketStatus({
   if (!response.ok) {
     throw new Error('Erro ao atualizar status do chamado');
   }
+}
+
+export async function getTicketById(
+  ticketId: string,
+): Promise<Ticket | null> {
+  const response = await fetch(
+    `${TICKETS_ENDPOINT}/${ticketId}`,
+    {
+      cache: 'no-store',
+    },
+  );
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error('Erro ao buscar detalhes do chamado');
+  }
+
+  return response.json();
+}
+
+export async function addTicketComment({
+  ticket,
+  text,
+}: AddTicketCommentParams): Promise<Ticket> {
+  const newComment = {
+    id: crypto.randomUUID(),
+    autor: {
+      id: 'current-user',
+      nome: 'Usuário autenticado',
+    },
+    texto: text,
+    criadoEm: new Date().toISOString(),
+  };
+
+  const response = await fetch(
+    `${TICKETS_ENDPOINT}/${ticket.id}`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        comentarios: [
+          ...ticket.comentarios,
+          newComment,
+        ],
+        atualizadoEm: new Date().toISOString(),
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error('Erro ao adicionar comentário');
+  }
+
+  return response.json();
 }
